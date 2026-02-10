@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Kalam:wght@700&family=Patrick+Hand&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   DESIGN SYSTEM VARIABLES
+   ============================================ */
+
+/* Default: Sketch Theme */
+:root {
+  /* Colors */
+  --bg-primary: #fdfbf7;
+  --bg-secondary: #ffffff;
+  --bg-accent: #fff9c4;
+  --text-primary: #2d2d2d;
+  --text-secondary: #666666;
+  --accent: #2d5da1;
+  --accent-secondary: #ff4d4d;
+  --border-color: #2d2d2d;
+  --dot-color: #d4d4d4;
+
+  /* Typography */
+  --font-heading: 'Kalam', cursive;
+  --font-body: 'Patrick Hand', cursive;
+  --heading-weight: 700;
+  --heading-transform: none;
+  --heading-tracking: normal;
+
+  /* Shapes */
+  --radius-sm: 15px 225px 15px 255px / 225px 15px 255px 15px;
+  --radius-md: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-lg: 295px 10px 265px 20px / 20px 245px 10px 285px;
+  --radius-button: 255px 15px 225px 15px / 15px 225px 15px 255px;
+
+  /* Shadows */
+  --shadow-sm: 2px 2px 0px 0px var(--border-color);
+  --shadow-md: 4px 4px 0px 0px var(--border-color);
+  --shadow-lg: 6px 6px 0px 0px var(--border-color);
+
+  /* Borders */
+  --border-width: 2px;
+  --border-style: solid;
+
+  /* Transitions */
+  --transition-speed: 0.15s;
+
+  /* Background Pattern */
+  --bg-pattern: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  --bg-pattern-size: 20px 20px;
+}
+
+/* Sketch Theme - Dark Mode */
+[data-theme="sketch"].dark,
+.dark[data-theme="sketch"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-accent: #4a4520;
+  --text-primary: #e8e8e8;
+  --text-secondary: #a0a0a0;
+  --accent: #5b8fd9;
+  --accent-secondary: #ff6b6b;
+  --border-color: #e8e8e8;
+  --dot-color: #3d3d3d;
+}
+
+/* ============================================
+   SWISS THEME - International Typographic Style
+   ============================================ */
+[data-theme="swiss"] {
+  /* Colors - High Contrast */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F2F2F2;
+  --bg-accent: #FF3000;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --accent: #FF3000;
+  --accent-secondary: #000000;
+  --border-color: #000000;
+  --dot-color: #E5E5E5;
+
+  /* Typography - Inter, Bold, Uppercase */
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --heading-weight: 900;
+  --heading-transform: uppercase;
+  --heading-tracking: -0.02em;
+
+  /* Shapes - STRICTLY RECTANGULAR */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-button: 0px;
+
+  /* Shadows - None or minimal */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+
+  /* Borders - Thicker */
+  --border-width: 2px;
+  --border-style: solid;
+
+  /* Transitions - Instant */
+  --transition-speed: 0s;
+
+  /* Background Pattern - 24px Grid */
+  --bg-pattern:
+    linear-gradient(to right, var(--dot-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--dot-color) 1px, transparent 1px);
+  --bg-pattern-size: 24px 24px;
+}
+
+/* Swiss Theme - Dark Mode */
+[data-theme="swiss"].dark,
+.dark[data-theme="swiss"] {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #1A1A1A;
+  --bg-accent: #FF3000;
+  --text-primary: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --accent: #FF3000;
+  --accent-secondary: #FFFFFF;
+  --border-color: #FFFFFF;
+  --dot-color: #222222;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  background-image: var(--bg-pattern);
+  background-size: var(--bg-pattern-size);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  text-transform: var(--heading-transform);
+  letter-spacing: var(--heading-tracking);
+}
+
+/* ============================================
+   SKETCH THEME SPECIFIC STYLES
+   ============================================ */
+
+[data-theme="sketch"] .sketch-card,
+:root .sketch-card {
+  background: var(--bg-secondary);
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-speed) ease;
+}
+
+[data-theme="sketch"] .sketch-card:hover,
+:root .sketch-card:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translate(2px, 2px);
+}
+
+/* Post-it Note - Sketch Only */
+[data-theme="sketch"] .postit,
+:root .postit {
+  background: var(--bg-accent);
+  border: none;
+  box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 0.15);
+  transform: rotate(-1deg);
+  transition: all var(--transition-speed) ease;
+}
+
+[data-theme="sketch"] .postit:hover,
+:root .postit:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 5px 5px 0px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* Wobbly Borders - Sketch Only */
+[data-theme="sketch"] .border-wobbly,
+:root .border-wobbly {
+  border-radius: var(--radius-md);
+}
+
+[data-theme="sketch"] .border-wobbly-sm,
+:root .border-wobbly-sm {
+  border-radius: var(--radius-sm);
+}
+
+/* Marker Highlight - Sketch Only */
+[data-theme="sketch"] .marker-highlight,
+:root .marker-highlight {
+  background: linear-gradient(180deg, transparent 60%, #fff59d 60%);
+  padding: 0 4px;
+}
+
+/* Notebook Lines - Sketch */
+[data-theme="sketch"] .notebook-lines,
+:root .notebook-lines {
+  background-image: repeating-linear-gradient(transparent,
+      transparent 31px,
+      var(--dot-color) 31px,
+      var(--dot-color) 32px);
+  line-height: 32px;
+}
+
+/* ============================================
+   SWISS THEME SPECIFIC STYLES
+   ============================================ */
+
+[data-theme="swiss"] .sketch-card {
+  background: var(--bg-secondary);
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: 0;
+  box-shadow: none;
+  transition: none;
+}
+
+[data-theme="swiss"] .sketch-card:hover {
+  background: var(--bg-accent);
+  color: #FFFFFF;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Swiss Card - Minimal */
+[data-theme="swiss"] .swiss-card {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 0;
+}
+
+[data-theme="swiss"] .swiss-card:hover {
+  background: var(--bg-accent);
+  color: #FFFFFF;
+  border-color: var(--bg-accent);
+}
+
+/* Swiss Button */
+[data-theme="swiss"] .sketch-btn,
+[data-theme="swiss"] button {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: none !important;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+[data-theme="swiss"] .sketch-btn:hover,
+[data-theme="swiss"] button:hover {
+  background: var(--bg-accent) !important;
+  color: #FFFFFF !important;
+  transform: none !important;
+}
+
+/* No wobbly borders in Swiss */
+[data-theme="swiss"] .border-wobbly,
+[data-theme="swiss"] .border-wobbly-sm,
+[data-theme="swiss"] .border-wobbly-md,
+[data-theme="swiss"] .border-wobbly-lg {
+  border-radius: 0 !important;
+}
+
+/* No marker highlight in Swiss */
+[data-theme="swiss"] .marker-highlight {
+  background: none;
+  border-bottom: 3px solid var(--bg-accent);
+  padding: 0;
+}
+
+/* Swiss Grid Lines */
+[data-theme="swiss"] .notebook-lines {
+  background-image: none;
+}
+
+/* Swiss Sidebar */
+[data-theme="swiss"] aside {
+  border-radius: 0 !important;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Theme-aware background */
+.bg-theme-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-theme-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-theme-accent {
+  background-color: var(--bg-accent);
+}
+
+/* Theme-aware text */
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.text-theme-accent {
+  color: var(--accent);
+}
+
+/* Theme-aware borders */
+.border-theme {
+  border-color: var(--border-color);
+}
+
+/* Theme-aware shadows */
+.shadow-theme {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-theme-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+/* Theme-aware radius */
+.rounded-theme {
+  border-radius: var(--radius-md);
+}
+
+.rounded-theme-sm {
+  border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+[data-theme="swiss"] ::-webkit-scrollbar-thumb {
+  border-radius: 0;
+}
+
+/* ============================================
+   SELECTION
+   ============================================ */
+
+::selection {
+  background: var(--bg-accent);
+  color: var(--text-primary);
+}
+
+[data-theme="swiss"] ::selection {
+  background: var(--bg-accent);
+  color: #FFFFFF;
+}
